@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Company Calendar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="calendar-wrapper">
+  <div class="flip-container">
+    <div class="flip-inner" id="flipInner">
+      <div class="calendar" id="calendarPage">
+        <header>
+          <button onclick="prevMonth()"><</button>
+          <h2 id="monthYear"></h2>
+          <button onclick="nextMonth()">></button>
+        </header>
+
+        <div class="days-name">
+          <div>Sun</div><div>Mon</div><div>Tue</div>
+          <div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+
+        <div class="days" id="calendarDays"></div>
+
+        <button class="admin-btn" onclick="openAdmin()">Admin Panel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- READ ONLY INFO MODAL -->
+<div class="modal" id="infoModal">
+  <div class="modal-box">
+    <h3 id="infoDate"></h3>
+    <p style="margin-bottom: 20px;" id="infoText"></p>
+    <button onclick="closeInfo()">Close</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="modal" id="adminModal">
+  <div class="modal-box">
+    <h3>Add Holiday</h3>
+
+    <input type="date" id="adminDate" />
+    <select id="adminType" required>
+      <option value="bank">Bank Holiday</option>
+      <option value="company">Company Holiday</option>
+      <option value="no-holiday">Remove Holiday</option>
+    </select>
+
+    <textarea id="adminReason" placeholder="Holiday reason"></textarea>
+
+    <button onclick="saveHoliday()">Save</button>
+    <button class="secondary" onclick="closeAdmin()">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
